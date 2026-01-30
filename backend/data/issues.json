@@ -1,0 +1,167 @@
+[
+  {
+    "id": "452ae0e8-3732-4942-8af4-a84e6c7bbac2",
+    "title": "Large pothole on Main Street",
+    "description": "Dangerous pothole near the intersection of Main and 5th Ave that has been growing larger",
+    "category": "road-damage",
+    "severity": "high",
+    "location": {
+      "latitude": 40.66906292205145,
+      "longitude": -74.01657996347858
+    },
+    "status": "resolved",
+    "createdAt": "2026-01-29T21:47:33.853Z",
+    "updatedAt": "2026-01-30T16:46:42.441Z",
+    "votes": 17
+  },
+  {
+    "id": "ae909c42-7080-448b-9703-9ba07ed72e1a",
+    "title": "Broken street light at park entrance",
+    "description": "Street light near the main park entrance has been non-functional for weeks",
+    "category": "infrastructure",
+    "severity": "medium",
+    "location": {
+      "latitude": 40.71493753547152,
+      "longitude": -74.0526528484235
+    },
+    "status": "resolved",
+    "createdAt": "2026-01-25T03:46:53.207Z",
+    "updatedAt": "2026-01-30T16:46:42.441Z",
+    "votes": 1
+  },
+  {
+    "id": "1c3a87ac-7baf-4a73-ba5a-d85b02bb06a5",
+    "title": "Water leak in downtown area",
+    "description": "Water main leaking on Broadway causing wet pavement",
+    "category": "water-issue",
+    "severity": "high",
+    "location": {
+      "latitude": 40.69803849867731,
+      "longitude": -74.01632173429283
+    },
+    "status": "in-progress",
+    "createdAt": "2026-01-24T13:19:56.123Z",
+    "updatedAt": "2026-01-30T17:02:53.846Z",
+    "votes": 24
+  },
+  {
+    "id": "526a5cfd-488d-4d33-8cf5-37b5bf23e67a",
+    "title": "Excessive litter on beach",
+    "description": "Trash and plastic waste accumulating on main beach area",
+    "category": "cleanliness",
+    "severity": "medium",
+    "location": {
+      "latitude": 40.72971247733937,
+      "longitude": -73.98473204669274
+    },
+    "status": "in-progress",
+    "createdAt": "2026-01-28T17:34:35.134Z",
+    "updatedAt": "2026-01-30T17:02:59.778Z",
+    "votes": 2
+  },
+  {
+    "id": "59c52d36-809e-4241-a18c-8502450c3b5b",
+    "title": "Traffic congestion during peak hours",
+    "description": "Heavy traffic backup on Highway 101 between exits 42-45",
+    "category": "traffic",
+    "severity": "medium",
+    "location": {
+      "latitude": 40.688094161280794,
+      "longitude": -74.03200163873767
+    },
+    "status": "resolved",
+    "createdAt": "2026-01-26T09:50:31.724Z",
+    "updatedAt": "2026-01-30T16:46:42.441Z",
+    "votes": 19
+  },
+  {
+    "id": "356bf082-7b8d-496a-bc05-bb3736098a3a",
+    "title": "Vandalism on school wall",
+    "description": "Graffiti covering large portion of elementary school exterior wall",
+    "category": "cleanliness",
+    "severity": "low",
+    "location": {
+      "latitude": 40.708778213427,
+      "longitude": -73.96934414072616
+    },
+    "status": "in-progress",
+    "createdAt": "2026-01-24T12:13:24.214Z",
+    "updatedAt": "2026-01-30T16:46:42.441Z",
+    "votes": 9
+  },
+  {
+    "id": "ed1f4dea-a38b-4e04-baff-39a8cfff8805",
+    "title": "Faulty traffic signal",
+    "description": "Traffic signal at Oak and Center not cycling properly",
+    "category": "traffic",
+    "severity": "critical",
+    "location": {
+      "latitude": 40.761883642900955,
+      "longitude": -73.98582474319349
+    },
+    "status": "resolved",
+    "createdAt": "2026-01-27T05:39:09.924Z",
+    "updatedAt": "2026-01-30T16:46:42.441Z",
+    "votes": 18
+  },
+  {
+    "id": "c5532c39-87f5-4b9c-add5-f8ef9fdd27d5",
+    "title": "Inadequate street lighting",
+    "description": "Dark areas in residential neighborhood increasing safety concerns",
+    "category": "public-safety",
+    "severity": "high",
+    "location": {
+      "latitude": 40.741187073039264,
+      "longitude": -74.00269611819729
+    },
+    "status": "in-progress",
+    "createdAt": "2026-01-29T02:19:38.634Z",
+    "updatedAt": "2026-01-30T17:02:55.351Z",
+    "votes": 5
+  },
+  {
+    "id": "cf972a10-9f26-4439-9910-8979b30e81a0",
+    "title": "Crowded bus stop",
+    "description": "Bus shelter overcrowded during morning hours, need additional capacity",
+    "category": "traffic",
+    "severity": "low",
+    "location": {
+      "latitude": 40.730922981332185,
+      "longitude": -73.97988902730667
+    },
+    "status": "in-progress",
+    "createdAt": "2026-01-24T14:17:10.800Z",
+    "updatedAt": "2026-01-30T16:46:42.441Z",
+    "votes": 9
+  },
+  {
+    "id": "d0da8c4a-3da2-40fa-bea6-fa33d32408be",
+    "title": "Water quality issues",
+    "description": "Discolored water reported by residents in apartment complex",
+    "category": "water-issue",
+    "severity": "critical",
+    "location": {
+      "latitude": 40.720594251654994,
+      "longitude": -73.96604576614506
+    },
+    "status": "resolved",
+    "createdAt": "2026-01-28T06:10:06.633Z",
+    "updatedAt": "2026-01-30T16:46:42.441Z",
+    "votes": 15
+  },
+  {
+    "id": "d9b3f638-5ab0-405f-8465-14e4dfe7c7a9",
+    "title": "Streetlight Not Working Near Main Road",
+    "description": "The streetlight near the main road has not been functioning for the past three days, causing poor visibility during night hours. This has increased safety concerns for pedestrians and vehicle users, especially in the late evening. Immediate inspection and repair are required to prevent accidents and ensure public safety.",
+    "category": "public-safety",
+    "severity": "high",
+    "location": {
+      "latitude": 0,
+      "longitude": 0
+    },
+    "status": "in-progress",
+    "createdAt": "2026-01-30T16:49:48.241Z",
+    "updatedAt": "2026-01-30T17:02:56.800Z",
+    "votes": 0
+  }
+]
