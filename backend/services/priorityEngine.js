@@ -1,3 +1,6 @@
+import { calculateEnvironmentalPriority } from './environmentalScoring.js';
+import { isEnvironmentalCategory } from './environmentalDomain.js';
+
 export class PriorityEngine {
   constructor() {
     this.categoryWeights = {
@@ -5,7 +8,16 @@ export class PriorityEngine {
       'infrastructure': 1.2,
       'cleanliness': 1.0,
       'utilities': 1.3,
-      'traffic': 1.1
+      'traffic': 1.1,
+      // Environmental Category Weights for legacy calculation fallback
+      'air-pollution': 1.4,
+      'water-leak': 1.3,
+      'waterlogging': 1.3,
+      'drainage-blockage': 1.2,
+      'waste-accumulation': 1.1,
+      'other-environmental': 1.0,
+      'water-issue': 1.3,
+      'road-damage': 1.2
     };
 
     this.severityScores = {
@@ -17,6 +29,14 @@ export class PriorityEngine {
   }
 
   calculatePriority(issue, allIssues = []) {
+    // If issue is an environmental report or has environmentalCategory, use explainable environmental engine
+    const cat = issue.environmentalCategory || issue.category;
+    if (isEnvironmentalCategory(cat) || issue.evidence || issue.environmentalCategory) {
+      const scored = calculateEnvironmentalPriority(issue, allIssues);
+      return scored.priority;
+    }
+
+    // Legacy calculation for non-environmental urban issues
     let baseScore = this.severityScores[issue.severity] || 50;
 
     const categoryWeight = this.categoryWeights[issue.category] || 1.0;
@@ -68,3 +88,4 @@ export class PriorityEngine {
     return [...issues].sort((a, b) => b.priority - a.priority);
   }
 }
+
