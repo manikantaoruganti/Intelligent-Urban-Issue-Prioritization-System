@@ -1,4 +1,39 @@
-const API_BASE = import.meta.env?.VITE_API_URL || 'http://localhost:3001/api';
+const getApiBaseUrl = (): string => {
+  let url = (
+    import.meta.env?.VITE_API_URL ||
+    import.meta.env?.VITE_API_BASE_URL ||
+    ''
+  ).trim();
+
+  if (!url) {
+    const isProduction =
+      import.meta.env.PROD ||
+      (typeof window !== 'undefined' &&
+        window.location.hostname !== 'localhost' &&
+        window.location.hostname !== '127.0.0.1');
+
+    url = isProduction
+      ? 'https://intelligent-urban-issue-prioritization.onrender.com/api'
+      : 'http://localhost:3001/api';
+  }
+
+  // Strip trailing slashes
+  url = url.replace(/\/+$/, '');
+
+  // Handle accidental duplicate /api at the end (.../api/api -> .../api)
+  if (url.endsWith('/api/api')) {
+    url = url.slice(0, -4);
+  }
+
+  // Handle accidental trailing /issues (.../api/issues -> .../api)
+  if (url.endsWith('/issues')) {
+    url = url.slice(0, -7);
+  }
+
+  return url;
+};
+
+const API_BASE = getApiBaseUrl();
 
 export interface Location {
   latitude: number;
@@ -168,7 +203,7 @@ export const apiService = {
 
   async checkHealth(): Promise<boolean> {
     try {
-      const response = await fetch(`${API_BASE.replace(/\/issues$/, '')}/health`);
+      const response = await fetch(`${API_BASE}/health`);
       return response.ok;
     } catch (_) {
       return false;

@@ -7,7 +7,8 @@
     "dev:frontend": "cd frontend && npm run dev",
     "dev:backend": "cd backend && npm run start",
     "build:frontend": "cd frontend && npm run build",
-    "seed:backend": "cd backend && npm run seed"
+    "seed:backend": "cd backend && npm run seed",
+    "seed:demo": "npm --prefix backend run seed:demo --"
   },
   "workspaces": [
     "frontend",
