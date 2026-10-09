@@ -27,8 +27,8 @@ flowchart TD
 1. **Filtering**: Select all active, unresolved environmental incidents filed within the configured time window (`windowDays`, default: 30 days). Exclude resolved incidents and reports with unprovided or sentinel coordinates `(0, 0)`.
 2. **Coordinate Discretization**: Convert continuous geographic coordinates into integer grid cell indices (`cellLat`, `cellLng`) by dividing by `cellSizeDegrees` (default: `0.005°`) and applying `Math.floor`:
    $$\text{cellLat} = \left\lfloor \frac{\text{latitude}}{\text{cellSizeDegrees}} \right\rfloor, \quad \text{cellLng} = \left\lfloor \frac{\text{longitude}}{\text{cellSizeDegrees}} \right\rfloor$$
-3. **String Key Grouping**: Combine grid indices into a string key (`cellKey = \`${cellLat}_${cellLng}\``) and group matching reports using a hash map:
-   $$\text{GridKey} = \text{cellLat} \mathbin{\text{\_}} \text{cellLng}$$
+3. **String Key Grouping**: Combine grid indices into a string key (`` `cellKey = `${cellLat}_${cellLng}`` ``) and group matching reports using a hash map:
+   $$\text{GridKey} = \text{cellLat} + \text{"\_"} + \text{cellLng}$$
 4. **Cluster Formation**: If a grid cell key accumulates $\ge \text{minClusterSize}$ reports (default: 3 reports), a spatial hotspot cluster is formed. The cluster centroid is calculated as the mean latitude and longitude of all reports in that cell.
 
 ---
@@ -52,7 +52,7 @@ Consequently, the physical east-west ground width of a $0.005^\circ$ cell varies
 | Parameter | Type | Default Value | Description |
 | :--- | :---: | :---: | :--- |
 | `cellSizeDegrees` | `number` | `0.005` (`0.005°`) | Geographic grid cell step size in degrees (approx. ~550m at equator; ground width contracts with latitude). |
-| `minClusterSize` | `number` | `3` | Minimum number of eligible active reports in a grid cell required to trigger a spatial hotspot cluster. |
+| `minClusterSize` | `number` | `3` | Minimum number of eligible active reports in a grid cell required to form a spatial hotspot cluster. |
 | `windowDays` | `number` | `30` | Maximum age in days for active unresolved reports to be included in hotspot detection and recurrence matching. |
 
 ---

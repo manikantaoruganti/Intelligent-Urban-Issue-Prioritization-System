@@ -207,13 +207,13 @@ flowchart TD
 1. **Filtering**: Select all active, unresolved environmental incidents filed within the configured time window (`windowDays`, default: 30 days). Exclude resolved incidents and reports with unprovided or sentinel coordinates `(0, 0)`.
 2. **Coordinate Discretization**: Convert continuous geographic coordinates into integer grid cell indices (`cellLat`, `cellLng`) by dividing by `cellSizeDegrees` (default: `0.005°`) and applying `Math.floor`:
    $$\text{cellLat} = \left\lfloor \frac{\text{latitude}}{\text{cellSizeDegrees}} \right\rfloor, \quad \text{cellLng} = \left\lfloor \frac{\text{longitude}}{\text{cellSizeDegrees}} \right\rfloor$$
-3. **String Key Grouping**: Combine grid indices into a string key (`cellKey = \`${cellLat}_${cellLng}\``) and group matching reports using a hash map:
-   $$\text{GridKey} = \text{cellLat} \mathbin{\text{\_}} \text{cellLng}$$
+3. **String Key Grouping**: Combine grid indices into a string key (`` `cellKey = `${cellLat}_${cellLng}`` ``) and group matching reports using a hash map:
+   $$\text{GridKey} = \text{cellLat} + \text{"\_"} + \text{cellLng}$$
 4. **Cluster Formation**: If a grid cell key accumulates $\ge \text{minClusterSize}$ reports (default: 3 reports), a spatial hotspot cluster is formed. The cluster centroid is calculated as the mean latitude and longitude of all reports in that cell.
 
 ### Latitude Ground Distance Variation
 
-While $1^\circ$ of latitude spans approximately $111 \text{ km}$ everywhere on Earth (yielding a north-south cell height of $0.005 \times 111 \text{ km} \approx 555 \text{ m} \approx 550 \text{ m}$), $1^\circ$ of longitudeContracts away from the equator by $\cos(\text{latitude})$:
+While $1^\circ$ of latitude spans approximately $111 \text{ km}$ everywhere on Earth (yielding a north-south cell height of $0.005 \times 111 \text{ km} \approx 555 \text{ m} \approx 550 \text{ m}$), $1^\circ$ of longitude contracts away from the equator by $\cos(\text{latitude})$:
 
 $$\text{East-West Cell Width (km)} \approx 111 \times \text{cellSizeDegrees} \times \cos(\text{latitude})$$
 
