@@ -1,0 +1,6 @@
+# Reference: The canonical Docker Compose configuration is located at the project root compose.yaml
+# Run from the project root:
+#   docker compose build
+#   docker compose up
+include:
+  - ../compose.yaml
