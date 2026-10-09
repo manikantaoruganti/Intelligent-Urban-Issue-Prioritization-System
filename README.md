@@ -4,7 +4,6 @@
 [![Node.js](https://img.shields.io/badge/Backend-Node.js_Express-brightgreen.svg)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/Frontend-React_18_TypeScript_Vite-blue.svg)](https://reactjs.org/)
 [![Docker](https://img.shields.io/badge/Container-Docker_Compose-2496ED.svg)](https://www.docker.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 CityPulse is a production-conscious, zero-cloud-cost platform for urban environmental issue tracking, evidence corroboration, explainable incident prioritization, spatial hotspot detection, and trend analytics.
 
