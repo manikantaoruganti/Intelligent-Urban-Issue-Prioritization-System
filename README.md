@@ -189,34 +189,54 @@ Consider an **industrial waste** report (`critical` severity) filed **48 hours a
 
 ## 5. Spatial Hotspot Detection Algorithm
 
-CityPulse partitions geographic space into a 2D grid of uniform cell size (`0.005°` latitude/longitude degrees, approx ~550 meters).
+CityPulse partitions geographic space into a 2D grid of uniform cell size (`0.005°` latitude/longitude degrees, approx ~550 meters at the equator).
 
 ```mermaid
 flowchart TD
-    Load[Load Active & Unresolved Reports] --> Filter[Filter Valid Coordinates & Window <= 30 Days]
-    Filter --> Partition[Assign Grid Cell Key:\nMath.floor(lat/0.005) _ Math.floor(lng/0.005)]
-    Partition --> Group[Group Reports by Grid Cell Key]
-    Group --> Threshold{Count >= 3 Reports?}
-    Threshold -- No --> Ignore[Discard Cell]
-    Threshold -- Yes --> Cluster[Form Hotspot Cluster]
-    Cluster --> Centroid[Calculate Centroid & Metrics:\nAvg Priority, Max Priority, Category Breakdown]
-    Centroid --> Output[Return Hotspots Array]
+    Load["Load Active & Unresolved Reports"] --> Filter["Filter Valid Coordinates & Window <= 30 Days"]
+    Filter --> Partition["Assign Grid Cell Key:<br/>cellLat = Math.floor(latitude / 0.005)<br/>cellLng = Math.floor(longitude / 0.005)"]
+    Partition --> Group["Group Reports by Grid Cell Key<br/>cellKey = `${cellLat}_${cellLng}`"]
+    Group --> Threshold{"Count >= 3 Reports?"}
+    Threshold -- No --> Ignore["Discard Cell"]
+    Threshold -- Yes --> Cluster["Form Hotspot Cluster"]
+    Cluster --> Centroid["Calculate Centroid & Metrics:<br/>Avg Priority, Max Priority, Category Breakdown"]
+    Centroid --> Output["Return Hotspots Array"]
 ```
 
-### Mathematical Grid Assignment
-$$\text{GridKey} = \left\lfloor \frac{\text{latitude}}{0.005} \right\rfloor \text{\_} \left\lfloor \frac{\text{longitude}}{0.005} \right\rfloor$$
+### Report Grouping & Grid Cell Assignment
 
-### Default Configuration Parameters
+1. **Filtering**: Select all active, unresolved environmental incidents filed within the configured time window (`windowDays`, default: 30 days). Exclude resolved incidents and reports with unprovided or sentinel coordinates `(0, 0)`.
+2. **Coordinate Discretization**: Convert continuous geographic coordinates into integer grid cell indices (`cellLat`, `cellLng`) by dividing by `cellSizeDegrees` (default: `0.005°`) and applying `Math.floor`:
+   $$\text{cellLat} = \left\lfloor \frac{\text{latitude}}{\text{cellSizeDegrees}} \right\rfloor, \quad \text{cellLng} = \left\lfloor \frac{\text{longitude}}{\text{cellSizeDegrees}} \right\rfloor$$
+3. **String Key Grouping**: Combine grid indices into a string key (`cellKey = \`${cellLat}_${cellLng}\``) and group matching reports using a hash map:
+   $$\text{GridKey} = \text{cellLat} \mathbin{\text{\_}} \text{cellLng}$$
+4. **Cluster Formation**: If a grid cell key accumulates $\ge \text{minClusterSize}$ reports (default: 3 reports), a spatial hotspot cluster is formed. The cluster centroid is calculated as the mean latitude and longitude of all reports in that cell.
 
-| Parameter | Default Value | Meaning |
-| :--- | :---: | :--- |
-| `cellSizeDegrees` | `0.005°` (~550m) | Spatial cell grid size. |
-| `minClusterSize` | `3` reports | Minimum reports required per cell to trigger a hotspot. |
-| `windowDays` | `30` days | Maximum age of eligible reports for spatial clustering. |
+### Latitude Ground Distance Variation
+
+While $1^\circ$ of latitude spans approximately $111 \text{ km}$ everywhere on Earth (yielding a north-south cell height of $0.005 \times 111 \text{ km} \approx 555 \text{ m} \approx 550 \text{ m}$), $1^\circ$ of longitudeContracts away from the equator by $\cos(\text{latitude})$:
+
+$$\text{East-West Cell Width (km)} \approx 111 \times \text{cellSizeDegrees} \times \cos(\text{latitude})$$
+
+Consequently, the physical east-west ground width of a $0.005^\circ$ cell varies depending on latitude:
+- **Equator ($0^\circ$)**: $\approx 555 \text{ meters} \times 555 \text{ meters}$
+- **Hyderabad ($17.44^\circ\text{N}$)**: $\approx 555 \text{ meters (N-S)} \times 530 \text{ meters (E-W)}$
+- **Bengaluru ($12.97^\circ\text{N}$)**: $\approx 555 \text{ meters (N-S)} \times 540 \text{ meters (E-W)}$
+- **Mid-Latitudes ($40.00^\circ\text{N}$)**: $\approx 555 \text{ meters (N-S)} \times 425 \text{ meters (E-W)}$
 
 ---
 
-## 6. Evidence Provenance & Confidence Engine
+## 6. Default Configuration Parameters
+
+| Parameter | Type | Default Value | Description |
+| :--- | :---: | :---: | :--- |
+| `cellSizeDegrees` | `number` | `0.005` (`0.005°`) | Geographic grid cell step size in degrees (approx. ~550m at equator; ground width contracts with latitude). |
+| `minClusterSize` | `number` | `3` | Minimum number of eligible active reports in a grid cell required to form a spatial hotspot cluster. |
+| `windowDays` | `number` | `30` | Maximum age in days for active unresolved reports to be included in hotspot detection and recurrence matching. |
+
+---
+
+## 7. Evidence Provenance & Confidence Engine
 
 CityPulse evaluates metadata attached to reports to compute transparent confidence levels:
 
@@ -409,6 +429,6 @@ citypulse/
 
 ---
 
-## 🛡 License
+## Conclusion
 
-MIT License. Built for the Bharat Builds Tour Environmental Hacks.
+Built for the Bharat Builds Tour Environmental Hacks.
