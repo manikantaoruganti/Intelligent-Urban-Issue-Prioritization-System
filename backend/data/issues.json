@@ -163,5 +163,276 @@
     "createdAt": "2026-01-30T16:49:48.241Z",
     "updatedAt": "2026-01-30T17:02:56.800Z",
     "votes": 0
+  },
+  {
+    "id": "env-sim-hyd-001",
+    "title": "Severe Waterlogging at Begumpet Flyover Underpass",
+    "description": "Monsoon water accumulation causing traffic stagnation and drainage overflow near Begumpet metro station.",
+    "category": "waterlogging",
+    "environmentalCategory": "waterlogging",
+    "severity": "critical",
+    "location": {
+      "latitude": 17.4415,
+      "longitude": 78.4655
+    },
+    "status": "in-progress",
+    "createdAt": "2026-10-09T03:41:15.000Z",
+    "updatedAt": "2026-10-09T15:41:15.000Z",
+    "votes": 12,
+    "isSimulated": true,
+    "evidence": [
+      {
+        "id": "ev-hyd-001",
+        "type": "observation",
+        "source": "simulated",
+        "description": "Simulated environmental record generated for Hyderabad hackathon demo.",
+        "submittedAt": "2026-10-09T03:41:15.000Z",
+        "verificationState": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "env-sim-hyd-002",
+    "title": "Blocked Stormwater Drain near Begumpet Metro Exit 2",
+    "description": "Heavy silt and plastic waste blocking primary drain intake, exacerbating underpass flooding.",
+    "category": "drainage-blockage",
+    "environmentalCategory": "drainage-blockage",
+    "severity": "high",
+    "location": {
+      "latitude": 17.4422,
+      "longitude": 78.4662
+    },
+    "status": "reported",
+    "createdAt": "2026-10-08T21:41:15.000Z",
+    "updatedAt": "2026-10-09T15:41:15.000Z",
+    "votes": 9,
+    "isSimulated": true,
+    "evidence": [
+      {
+        "id": "ev-hyd-002",
+        "type": "observation",
+        "source": "simulated",
+        "description": "Simulated environmental record generated for Hyderabad hackathon demo.",
+        "submittedAt": "2026-10-08T21:41:15.000Z",
+        "verificationState": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "env-sim-hyd-003",
+    "title": "Garbage Overflow and Silt Dumping in Begumpet Drain Channel",
+    "description": "Uncollected commercial refuse spilling into storm channel near Begumpet commercial strip.",
+    "category": "waste-accumulation",
+    "environmentalCategory": "waste-accumulation",
+    "severity": "medium",
+    "location": {
+      "latitude": 17.4430,
+      "longitude": 78.4670
+    },
+    "status": "reported",
+    "createdAt": "2026-10-08T15:41:15.000Z",
+    "updatedAt": "2026-10-09T15:41:15.000Z",
+    "votes": 5,
+    "isSimulated": true,
+    "evidence": [
+      {
+        "id": "ev-hyd-003",
+        "type": "observation",
+        "source": "simulated",
+        "description": "Simulated environmental record generated for Hyderabad hackathon demo.",
+        "submittedAt": "2026-10-08T15:41:15.000Z",
+        "verificationState": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "env-sim-hyd-004",
+    "title": "Clean Water Main Leak on Begumpet Service Road",
+    "description": "Ruptured municipal water pipe flooding pedestrian walkways and reducing local water pressure.",
+    "category": "water-leak",
+    "environmentalCategory": "water-leak",
+    "severity": "medium",
+    "location": {
+      "latitude": 17.4438,
+      "longitude": 78.4678
+    },
+    "status": "reported",
+    "createdAt": "2026-10-08T03:41:15.000Z",
+    "updatedAt": "2026-10-09T15:41:15.000Z",
+    "votes": 7,
+    "isSimulated": true,
+    "evidence": [
+      {
+        "id": "ev-hyd-004",
+        "type": "observation",
+        "source": "simulated",
+        "description": "Simulated environmental record generated for Hyderabad hackathon demo.",
+        "submittedAt": "2026-10-08T03:41:15.000Z",
+        "verificationState": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "env-sim-blr-001",
+    "title": "Clogged Stormwater Drain at Silk Board Junction",
+    "description": "Blockage in major stormwater channel causing severe water stagnation during heavy rainfall.",
+    "category": "drainage-blockage",
+    "environmentalCategory": "drainage-blockage",
+    "severity": "critical",
+    "location": {
+      "latitude": 12.9165,
+      "longitude": 77.6215
+    },
+    "status": "reported",
+    "createdAt": "2026-10-09T07:41:15.000Z",
+    "updatedAt": "2026-10-09T15:41:15.000Z",
+    "votes": 15,
+    "isSimulated": true,
+    "evidence": [
+      {
+        "id": "ev-blr-001",
+        "type": "observation",
+        "source": "simulated",
+        "description": "Simulated environmental record generated for Bengaluru hackathon demo.",
+        "submittedAt": "2026-10-09T07:41:15.000Z",
+        "verificationState": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "env-sim-blr-002",
+    "title": "Stagnant Water and Garbage Accumulation near Silk Board Bus Stop",
+    "description": "Pooled rainwater mixed with uncollected solid waste creating sanitation risk for commuters.",
+    "category": "waste-accumulation",
+    "environmentalCategory": "waste-accumulation",
+    "severity": "high",
+    "location": {
+      "latitude": 12.9172,
+      "longitude": 77.6228
+    },
+    "status": "reported",
+    "createdAt": "2026-10-08T23:41:15.000Z",
+    "updatedAt": "2026-10-09T15:41:15.000Z",
+    "votes": 11,
+    "isSimulated": true,
+    "evidence": [
+      {
+        "id": "ev-blr-002",
+        "type": "observation",
+        "source": "simulated",
+        "description": "Simulated environmental record generated for Bengaluru hackathon demo.",
+        "submittedAt": "2026-10-08T23:41:15.000Z",
+        "verificationState": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "env-sim-blr-003",
+    "title": "Sewage Line Overflow on Silk Board Service Road",
+    "description": "Manhole overflow spilling untreated wastewater onto public thoroughfare near Silk Board flyover.",
+    "category": "waterlogging",
+    "environmentalCategory": "waterlogging",
+    "severity": "high",
+    "location": {
+      "latitude": 12.9180,
+      "longitude": 77.6238
+    },
+    "status": "in-progress",
+    "createdAt": "2026-10-08T09:41:15.000Z",
+    "updatedAt": "2026-10-09T15:41:15.000Z",
+    "votes": 8,
+    "isSimulated": true,
+    "evidence": [
+      {
+        "id": "ev-blr-003",
+        "type": "observation",
+        "source": "simulated",
+        "description": "Simulated environmental record generated for Bengaluru hackathon demo.",
+        "submittedAt": "2026-10-08T09:41:15.000Z",
+        "verificationState": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "env-sim-hyd-005",
+    "title": "Industrial Chemical Odor and Air Fumes in Patancheru",
+    "description": "Citizen reports of strong acrid chemical fumes and reduced air quality near industrial zone.",
+    "category": "air-pollution",
+    "environmentalCategory": "air-pollution",
+    "severity": "high",
+    "location": {
+      "latitude": 17.5289,
+      "longitude": 78.2662
+    },
+    "status": "reported",
+    "createdAt": "2026-10-07T15:41:15.000Z",
+    "updatedAt": "2026-10-09T15:41:15.000Z",
+    "votes": 14,
+    "isSimulated": true,
+    "evidence": [
+      {
+        "id": "ev-hyd-005",
+        "type": "observation",
+        "source": "simulated",
+        "description": "Simulated environmental record generated for Hyderabad hackathon demo.",
+        "submittedAt": "2026-10-07T15:41:15.000Z",
+        "verificationState": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "env-sim-blr-004",
+    "title": "Toxic Black Smoke from Open Burning in Bellandur",
+    "description": "Fumes from illegal open burning of commercial trash near lake catchment boundary.",
+    "category": "air-pollution",
+    "environmentalCategory": "air-pollution",
+    "severity": "high",
+    "location": {
+      "latitude": 12.9304,
+      "longitude": 77.6784
+    },
+    "status": "reported",
+    "createdAt": "2026-10-07T03:41:15.000Z",
+    "updatedAt": "2026-10-09T15:41:15.000Z",
+    "votes": 10,
+    "isSimulated": true,
+    "evidence": [
+      {
+        "id": "ev-blr-004",
+        "type": "observation",
+        "source": "simulated",
+        "description": "Simulated environmental record generated for Bengaluru hackathon demo.",
+        "submittedAt": "2026-10-07T03:41:15.000Z",
+        "verificationState": "unverified"
+      }
+    ]
+  },
+  {
+    "id": "env-sim-blr-005",
+    "title": "Construction Debris Dumped on ORR Marathahalli Sump",
+    "description": "Illegal dumping of concrete waste obstructing drainage inlet (Resolved by municipal crew).",
+    "category": "waste-accumulation",
+    "environmentalCategory": "waste-accumulation",
+    "severity": "medium",
+    "location": {
+      "latitude": 12.9592,
+      "longitude": 77.6974
+    },
+    "status": "resolved",
+    "createdAt": "2026-10-06T15:41:15.000Z",
+    "resolvedAt": "2026-10-07T01:41:15.000Z",
+    "updatedAt": "2026-10-09T15:41:15.000Z",
+    "votes": 3,
+    "isSimulated": true,
+    "evidence": [
+      {
+        "id": "ev-blr-005",
+        "type": "observation",
+        "source": "simulated",
+        "description": "Simulated environmental record generated for Bengaluru hackathon demo.",
+        "submittedAt": "2026-10-06T15:41:15.000Z",
+        "verificationState": "unverified"
+      }
+    ]
   }
 ]
