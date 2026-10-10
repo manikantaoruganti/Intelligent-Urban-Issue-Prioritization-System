@@ -25,6 +25,8 @@ CityPulse is a production-conscious, zero-cloud-cost platform for urban environm
 - [13. Security Assessment & System Limitations](#13-security-assessment--system-limitations)
 - [14. Local Development Setup](#14-local-development-setup)
 - [15. Repository Structure](#15-repository-structure)
+  
+  ## Live deployed Link:  https://remarkable-taffy-f4068b.netlify.app
 
 ---
 
